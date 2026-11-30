@@ -156,17 +156,15 @@ def validate_fish(data, options, filename):
             )
 
             # Wanneer er een typfout is en er een suggestie is
+            typfoutmsg = (
+                f"{filename}: '{field}' is '{value}', maar moet een van deze zijn: "
+                f"{', '.join(allowed)}"
+            )
+
             if suggestions:
-                errors.append(
-                    f"{filename}: '{field}' is '{value}', maar moet een van deze zijn: "
-                    f"{', '.join(allowed)}. Bedoelde je '{suggestions[0]}'?"
-                )
-            # Wanneer er een typfout is zonder suggestie
-            else:
-                errors.append(
-                    f"{filename}: '{field}' is '{value}', maar moet een van deze zijn: "
-                    f"{', '.join(allowed)}"
-                )
+                typfoutmsg += f". Bedoelde je '{suggestions[0]}'?"
+
+            errors.append(typfoutmsg)
 
     for field in NUMBER_FIELDS:
         if field not in data:
