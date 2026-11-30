@@ -22,22 +22,22 @@
 
 @media (prefers-color-scheme: dark) {
 
-    :root {
-      --page-bg: #232525;
-      --panel-bg: #393B3B;
-      --text: #D3D3D3;
-      --muted: #BDBEBE;
-      --accent: #0a6e8a;
-      --accent-hover: #08586f;
-      --accent-soft: #404749;
-      --accent-text: #ffffff;
-      --border: #7B7C7C;
-      --focus: #ff8800;
-      --water-top: #6fd0f0;
-      --water-bottom: #0b5f8a;
-      --sand: #e9d8a6;
-      --code-bg: #232525;
-    }
+  :root {
+    --page-bg: #232525;
+    --panel-bg: #393B3B;
+    --text: #D3D3D3;
+    --muted: #BDBEBE;
+    --accent: #0a6e8a;
+    --accent-hover: #08586f;
+    --accent-soft: #404749;
+    --accent-text: #ffffff;
+    --border: #7B7C7C;
+    --focus: #ff8800;
+    --water-top: #6fd0f0;
+    --water-bottom: #0b5f8a;
+    --sand: #e9d8a6;
+    --code-bg: #232525;
+  }
 
 
 }
@@ -100,10 +100,22 @@ a {
     align-items: start;
     column-gap: 24px;
   }
-  .intro { grid-area: intro; }
-  .choices { grid-area: choices; }
-  .tank { grid-area: tank; }
-  .result { grid-area: result; }
+
+  .intro {
+    grid-area: intro;
+  }
+
+  .choices {
+    grid-area: choices;
+  }
+
+  .tank {
+    grid-area: tank;
+  }
+
+  .result {
+    grid-area: result;
+  }
 }
 
 /* ---------- Formulier ---------- */
@@ -185,7 +197,7 @@ input[type="radio"] {
   height: 1px;
 }
 
-input[type="radio"] + label {
+input[type="radio"]+label {
   padding: 6px 14px;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -193,24 +205,24 @@ input[type="radio"] + label {
   transition: background-color 150ms ease-out, border-color 150ms ease-out;
 }
 
-input[type="radio"] + label:hover {
+input[type="radio"]+label:hover {
   background: var(--accent-soft);
   border-color: var(--accent);
 }
 
-input[type="radio"]:checked + label {
+input[type="radio"]:checked+label {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--accent-text);
 }
 
-input[type="radio"]:focus-visible + label {
+input[type="radio"]:focus-visible+label {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 
 /* Kleurrondjes: een gekleurd rondje, de naam van de kleur blijft voor schermlezers. */
-.swatches input[type="radio"] + label {
+.swatches input[type="radio"]+label {
   width: 32px;
   height: 32px;
   padding: 0;
@@ -221,8 +233,8 @@ input[type="radio"]:focus-visible + label {
   white-space: nowrap;
 }
 
-.swatches input[type="radio"]:checked + label,
-.swatches input[type="radio"] + label:hover {
+.swatches input[type="radio"]:checked+label,
+.swatches input[type="radio"]+label:hover {
   background: var(--swatch);
   border-color: rgb(0 0 0 / 0.2);
   box-shadow: 0 0 0 2px var(--panel-bg), 0 0 0 4px var(--text);
@@ -357,36 +369,86 @@ input[type="radio"]:focus-visible + label {
 
 /* Patroon */
 .maker:has(#pattern-stripes:checked) .fish-skin {
-  background-image: repeating-linear-gradient(
-    90deg,
-    transparent 0 18px,
-    var(--pattern-color) 18px 30px
-  );
+  background-image: repeating-linear-gradient(90deg,
+      transparent 0 18px,
+      var(--pattern-color) 18px 30px);
 }
 
+/* Stippen */
+
+.maker:has(#pattern-dots:checked) .fish-skin {
+
+  background-color: var(--body-color);
+
+  background-image: radial-gradient(circle,
+
+      var(--pattern-color) 3px,
+
+      transparent 3.5px);
+
+  background-size: 22px 22px;
+
+}
+
+
 /* Grootte */
-.maker:has(#size-075:checked) { --fish-size: 0.75; }
-.maker:has(#size-150:checked) { --fish-size: 1.5; }
+.maker:has(#size-075:checked) {
+  --fish-size: 0.75;
+}
+
+.maker:has(#size-150:checked) {
+  --fish-size: 1.5;
+}
 
 /* Snelheid: hoe sneller de vis, hoe korter één zwembeweging duurt. */
-.maker:has(#speed-075:checked) { --swim-time: 4s; }
-.maker:has(#speed-150:checked) { --swim-time: 1.8s; }
+.maker:has(#speed-075:checked) {
+  --swim-time: 4s;
+}
+
+.maker:has(#speed-150:checked) {
+  --swim-time: 1.8s;
+}
 
 /* Gedrag */
 .maker:has(#behavior-curious:checked) .fish {
   animation-name: swim-curious;
 }
+
 /* ---------- Zwembewegingen ---------- */
 @keyframes swim-calm {
-  0%, 100% { translate: 0 -8px; }
-  50% { translate: 0 8px; }
+
+  0%,
+  100% {
+    translate: 0 -8px;
+  }
+
+  50% {
+    translate: 0 8px;
+  }
 }
 
 @keyframes swim-curious {
-  0%, 100% { translate: -30px 0; rotate: 0deg; }
-  25% { translate: 0 -10px; rotate: -6deg; }
-  50% { translate: 30px 0; rotate: 0deg; }
-  75% { translate: 0 10px; rotate: 6deg; }
+
+  0%,
+  100% {
+    translate: -30px 0;
+    rotate: 0deg;
+  }
+
+  25% {
+    translate: 0 -10px;
+    rotate: -6deg;
+  }
+
+  50% {
+    translate: 30px 0;
+    rotate: 0deg;
+  }
+
+  75% {
+    translate: 0 10px;
+    rotate: 6deg;
+  }
 }
 
 /* Wie minder beweging wil, krijgt een stilstaande vis. */
@@ -472,8 +534,8 @@ input.shade {
 
 input.hue {
   background: linear-gradient(to right,
-    hsl(0 100% 50%), hsl(60 100% 50%), hsl(120 100% 50%),
-    hsl(180 100% 50%), hsl(240 100% 50%), hsl(300 100% 50%), hsl(360 100% 50%));
+      hsl(0 100% 50%), hsl(60 100% 50%), hsl(120 100% 50%),
+      hsl(180 100% 50%), hsl(240 100% 50%), hsl(300 100% 50%), hsl(360 100% 50%));
 }
 
 /* Van grijs naar de volle kleur. */
@@ -522,13 +584,13 @@ pre:empty {
 
 .random-button-container {
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    margin-top: 8px;
-    margin-bottom: 8px;
-    font-size: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-top: 8px;
+  margin-bottom: 8px;
+  font-size: 18px;
 
 }
 
