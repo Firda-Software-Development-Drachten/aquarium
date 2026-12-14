@@ -1,0 +1,15 @@
+{
+  "name": "silvis2",
+  "maker": "Silvana",
+  "body": "round",
+  "fins": "small",
+  "pattern": "stripes",
+  "colors": {
+    "body": "#c9c9c9",
+    "fins": "#000000",
+    "pattern": "#c2b4bc"
+  },
+  "size": 0.75,
+  "speed": 1.5,
+  "behavior": "curious"
+}
