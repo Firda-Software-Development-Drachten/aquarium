@@ -15,10 +15,9 @@ Wat het doet:
 import json
 import shutil
 import sys
-from pathlib import Path
-from stats import count_stats
 from datetime import datetime, timezone
 
+from stats import count_stats
 from validate_fish import FISH_DIR, OPTIONS_FILE, ROOT, load_options, validate_files
 
 SITE_DIR = ROOT / "site"
@@ -52,8 +51,6 @@ PLACEHOLDER_PAGE = """<!doctype html>
 """
 
 
-
-
 def has_webgl_build():
     """True als er echte bestanden in webgl/ staan."""
     if not WEBGL_DIR.is_dir():
@@ -77,7 +74,12 @@ def write_fish_json(valid_fish):
 
 def copy_folder_contents(source, target):
     """Kopieert alles uit source naar target, behalve de genegeerde bestanden."""
-    shutil.copytree(source, target, dirs_exist_ok=True, ignore=shutil.ignore_patterns(*IGNORED_FILES))
+    shutil.copytree(
+        source,
+        target,
+        dirs_exist_ok=True,
+        ignore=shutil.ignore_patterns(*IGNORED_FILES),
+    )
 
 
 def main():
@@ -94,17 +96,16 @@ def main():
     write_fish_json(valid_fish)
     print(f"site/fish.json geschreven met {len(valid_fish)} vis(sen).")
 
-    if SITE_DIR.is_dir():
-        try:
-            (ROOT / "site" / "stats.json").write_text(
-                json.dumps(count_stats(), indent=4),
-                encoding="utf-8"
-            )
-            print("stats.json succesvol geschreven met alle vissen.")
-        except FileNotFoundError:
-            print("Het bestand 'site/stats.json' is niet gevonden.")
-        else:
-            print("Er is iets fout gegaan bij het schrijven naar `site/stats.json`.")
+
+    try:
+        (ROOT / "site" / "stats.json").write_text(
+            json.dumps(count_stats(valid_fish, errors), indent=4), encoding="utf-8"
+        )
+        print("stats.json succesvol geschreven met alle vissen.")
+    except OSError as e:
+        print(f"Fout bij het schrijven naar stats.json: {e}")
+    except (TypeError, ValueError) as e:
+        print(f"Fout bij het omzetten van de statistieken naar JSON: {e}")
 
     shutil.copy(OPTIONS_FILE, SITE_DIR / "options.json")
     # De Vissenmaker haalt ../shared/options.json op. Zo werkt dat pad
@@ -113,13 +114,18 @@ def main():
     shutil.copy(OPTIONS_FILE, SITE_DIR / "shared" / "options.json")
     # De Vissenmaker controleert ook op scheldwoorden (alleen hashes, zie tools/scheldwoorden.py).
     if (ROOT / "shared" / "scheldwoorden.json").exists():
-        shutil.copy(ROOT / "shared" / "scheldwoorden.json", SITE_DIR / "shared" / "scheldwoorden.json")
+        shutil.copy(
+            ROOT / "shared" / "scheldwoorden.json",
+            SITE_DIR / "shared" / "scheldwoorden.json",
+        )
 
     if MAKER_DIR.is_dir():
         copy_folder_contents(MAKER_DIR, SITE_DIR / "maker")
         print("Vissenmaker gekopieerd naar site/maker/.")
     else:
-        print("Waarschuwing: de map maker/ bestaat nog niet, de Vissenmaker ontbreekt op de site.")
+        print(
+            "Waarschuwing: de map maker/ bestaat nog niet, de Vissenmaker ontbreekt op de site."
+        )
 
     if has_webgl_build():
         copy_folder_contents(WEBGL_DIR, SITE_DIR)

@@ -1,25 +1,25 @@
 from collections import defaultdict
+
 from validate_fish import (
-    load_options, validate_files, FISH_DIR,
-    CHOICE_FIELDS, NUMBER_FIELDS
+    CHOICE_FIELDS,
+    FISH_DIR,
+    NUMBER_FIELDS,
+    load_options,
+    validate_files,
 )
 
 
-def count_stats():
-    options = load_options()
-    fishList, errors = validate_files(FISH_DIR.glob("*.json"), options)
-
+def count_stats(fish_list, errors):
     if errors:
-        raise ValueError("\n".join(errors))
+        print("Waarschuwing, overgeslagen:")
+        for err in errors:
+            print(f" - {err}")
 
-    stats = {
-        field: defaultdict(int)
-        for field in CHOICE_FIELDS + NUMBER_FIELDS
-    }
+    stats = {field: defaultdict(int) for field in CHOICE_FIELDS + NUMBER_FIELDS}
     stats["colors"] = defaultdict(int)
 
     # Tel alle keuzes en kleuren van iedere vis.
-    for fish in fishList.values():
+    for fish in fish_list.values():
         for field in CHOICE_FIELDS + NUMBER_FIELDS:
             stats[field][fish[field]] += 1
 
